@@ -1,0 +1,54 @@
+<section class="kta-section card">
+  <header class="kta-header">
+    <h2>Kartu Tanda Anggota (KTA)</h2>
+  </header>
+
+  <!-- Controls (hanya di halaman ini) -->
+  <div class="kta-controls">
+    <div class="control">
+      <label for="ktaSearch">Cari Nama</label>
+      <input id="ktaSearch" type="text" placeholder="Ketik nama..." />
+    </div>
+
+    <div class="control">
+      <label for="ktaFilterBy">Filter</label>
+      <div class="filter-row">
+        <select id="ktaFilterBy" aria-label="Pilih jenis filter">
+          <option value="">Tidak ada</option>
+          <option value="provinsi">Provinsi</option>
+          <option value="status_org">Status Organisasi</option>
+          <option value="status_kepeg">Status Kepegawaian</option>
+          <option value="jk">Jenis Kelamin</option>
+        </select>
+        <select id="ktaFilterValue" aria-label="Nilai filter" disabled>
+          <option value="">Pilih nilai…</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Table -->
+  <div class="table-wrap">
+    <table class="table kta-table" aria-label="Daftar anggota">
+      <thead>
+        <tr>
+          <th>No Anggota</th>
+          <th>Nama</th>
+          <th>Provinsi</th>
+          <th>Jenis Kelamin</th>
+          <th>Status Kepegawaian</th>
+          <th>Status Organisasi</th>
+        </tr>
+      </thead>
+      <tbody id="ktaTableBody">
+        <tr><td colspan="6" style="text-align:center;">Memuat data...</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Pagination -->
+  <div class="kta-pagination" id="ktaPagination"></div>
+</section>
+
+<!-- Script khusus halaman KTA -->
+<script type="module" src="assets/js/kta.js"></script>

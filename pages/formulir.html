@@ -1,0 +1,133 @@
+<div class="form-wrap">
+
+
+
+  <h2><i class="fa-solid fa-file-pen"></i> Formulir Pendaftaran</h2>
+
+  <!-- Area pesan validasi / status -->
+  <div id="msg" style="margin:8px 0; font-size:0.95rem;"></div>
+
+  <form id="formPendaftaran" class="grid-2">
+    <!-- Baris 1: Nomor Anggota (readonly) + tombol Generate di kanan yang dibiarkan kosong -->
+    <div class="form-group left">
+      <label for="nomorAnggota">Nomor Anggota</label>
+      <div class="form-actions">
+        <input id="nomorAnggota" name="nomorAnggota" type="text" readonly placeholder="Klik Generate setelah isi data" />
+        <button type="button" id="btnGenerate" class="btn primary">Generate</button>
+        <button type="button" id="btnSimpan" class="btn success">Simpan ke Database</button>
+        <button type="button" id="btnDelete" class="btn danger">Delete</button>
+      </div>
+      
+    </div>
+    <div class="form-group right"><!-- dikosongkan untuk menjaga grid --></div>
+
+    <!-- Baris 2: Nama dan NIK sejajar -->
+    <div class="form-group left">
+      <label for="nama">Nama</label>
+      <input id="nama" name="nama" type="text" required />
+    </div>
+    <div class="form-group right">
+      <label for="nik">NIK</label>
+      <input id="nik" name="nik" type="text" inputmode="numeric" minlength="6" maxlength="16" required />
+    </div>
+
+    <!-- Baris 3: Provinsi & Kabupaten/Kota -->
+    <div class="form-group left">
+      <label for="provinsi">Provinsi</label>
+      <input id="provinsi" name="provinsi" type="text" required />
+    </div>
+    <div class="form-group right">
+      <label for="kabkota">Kabupaten/Kota</label>
+      <input id="kabkota" name="kabkota" type="text" required />
+    </div>
+
+    <!-- Baris 4: Kecamatan & Desa -->
+    <div class="form-group left">
+      <label for="kecamatan">Kecamatan</label>
+      <input id="kecamatan" name="kecamatan" type="text" required />
+    </div>
+    <div class="form-group right">
+      <label for="desa">Desa/Kelurahan</label>
+      <input id="desa" name="desa" type="text" required />
+    </div>
+
+    <!-- Baris 5: JK & Tgl Lahir -->
+    <div class="form-group left">
+      <label for="jk">Jenis Kelamin</label>
+      <select id="jk" name="jk" required>
+        <option value="">-- Pilih --</option>
+        <option value="L">Pria</option>
+        <option value="P">Wanita</option>
+      </select>
+    </div>
+    <div class="form-group right">
+      <label for="tglLahir">Tanggal Lahir</label>
+      <input id="tglLahir" name="tglLahir" type="date" required />
+    </div>
+
+    <!-- Alamat -->
+    <div class="form-group full">
+      <label for="alamat">Alamat</label>
+      <textarea id="alamat" name="alamat" required></textarea>
+    </div>
+
+    <!-- Instansi & Status Kepegawaian -->
+    <div class="form-group left">
+      <label for="instansi">Instansi Asal</label>
+      <input id="instansi" name="instansi" type="text" required />
+    </div>
+    <div class="form-group right">
+      <label for="statusKepegawaian">Status Kepegawaian</label>
+      <select id="statusKepegawaian" name="statusKepegawaian" required>
+        <option value="">-- Pilih --</option>
+        <option value="1">PNS/ASN</option>
+        <option value="2">BUMN/BUMD</option>
+        <option value="3">Pejabat Negara</option>
+        <option value="4">Lainnya</option>
+      </select>
+    </div>
+
+    <!-- Status Dalam Keluarga & Status Dalam Organisasi -->
+    <div class="form-group left">
+      <label for="statusKeluarga">Status Dalam Keluarga</label>
+      <input id="statusKeluarga" name="statusKeluarga" type="text" required />
+    </div>
+    <div class="form-group right">
+      <label for="statusOrganisasi">Status Dalam Organisasi</label>
+      <select id="statusOrganisasi" name="statusOrganisasi" required>
+        <option value="">-- Pilih --</option>
+        <option value="0">DPN</option>
+        <option value="1">Provinsi</option>
+        <option value="2">Kabupaten/Kota</option>
+        <option value="3">Kecamatan</option>
+        <option value="4">Desa</option>
+        <option value="5">Anggota</option>
+        <option value="6">Anggota Luar Biasa</option>
+        <option value="7">Anggota Kehormatan</option>
+        <option value="8">Kementerian/Lembaga Pemerintah Non Kementerian</option>
+      </select>
+    </div>
+
+    <!-- No Telepon -->
+    <div class="form-group left">
+      <label for="telp">No Telepon</label>
+      <input id="telp" name="telp" type="text" inputmode="tel" required />
+    </div>
+    <div class="form-group right"><!-- kosong untuk grid --></div>
+
+    <!-- Checkbox & Uploads tetap seperti sebelumnya (optional) -->
+    <div class="checkbox-group full">
+      <input type="checkbox" id="koperasi" name="koperasi" />
+      <label for="koperasi">Anggota Koperasi</label>
+    </div>
+
+    <div class="form-group full"><label>Upload KTP</label><input id="ktp" name="ktp" type="file" accept="image/*" /></div>
+    <div class="form-group full"><label>Upload PDF Formulir</label><input id="formPdf" name="formPdf" type="file" accept="application/pdf" /></div>
+    <div class="form-group full"><label>Upload Bukti Pembayaran</label><input id="bukti" name="bukti" type="file" accept="image/*,application/pdf" /></div>
+
+    <button type="button" class="submit-btn full" id="btnKirim">Kirim Formulir</button>
+  </form>
+</div>
+
+<!-- Script khusus halaman formulir -->
+<!-- script moved to index.html for global load -->

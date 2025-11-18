@@ -1,0 +1,94 @@
+<section class="card users-card">
+  <header class="users-header">
+    <div>
+      <h2 style="margin:0">Pengaturan Akun</h2>
+      <p class="users-subtitle">Kelola akun pengguna internal, role, dan status aktif.</p>
+    </div>
+    <button type="button" class="btn btn-primary" id="btnAddUser">+ Tambah Akun</button>
+  </header>
+
+  <div class="users-body">
+    <div class="table-wrap users-table-wrap">
+      <table class="table" aria-label="Daftar user">
+        <thead>
+          <tr>
+            <th style="width:56px;">ID</th>
+            <th>Pengguna</th>
+            <th style="width:210px;">Role</th>
+            <th style="width:110px;">Status</th>
+            <th style="width:130px;">Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="usersTbody">
+          <tr><td colspan="5" style="text-align:center;padding:16px 0;">Memuat data...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- MODAL TAMBAH / EDIT AKUN -->
+<div class="modal-backdrop" id="userModalBackdrop">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="userModalTitle">Tambah Akun</h3>
+      <button type="button" class="modal-close" id="btnCloseUserModal" aria-label="Tutup">&times;</button>
+    </div>
+
+    <form id="userModalForm" autocomplete="off">
+      <p class="modal-subtitle" id="userModalSubtitle">
+        Isi data akun untuk portal internal MyPPI.
+      </p>
+
+      <div class="form-group" id="mIdRow" style="display:none;">
+        <label>ID Akun</label>
+        <div id="mIdDisplay" class="badge-id">#0</div>
+      </div>
+
+      <div class="form-group">
+        <label for="mUsername">Username</label>
+        <input id="mUsername" name="mUsername" type="text" required placeholder="contoh: sekretariat" />
+      </div>
+
+      <div class="form-group">
+        <label for="mEmail">
+          Email <span style="font-weight:400;color:#98a2b3;">(opsional)</span>
+        </label>
+        <input id="mEmail" name="mEmail" type="email" placeholder="nama@ppi.or.id" />
+      </div>
+
+      <div class="form-group">
+        <label for="mRole">Role</label>
+        <select id="mRole" name="mRole">
+          <option value="user">User</option>
+          <option value="admin">Admin</option>
+          <option value="superadmin">Superadmin</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="mIsActive">Status Akun</label>
+        <div class="inline-between">
+          <label class="switch">
+            <input type="checkbox" id="mIsActive" checked />
+            <span></span>
+          </label>
+          <span class="status-label" id="mStatusText">Aktif</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="mPassword">Password</label>
+        <input id="mPassword" name="mPassword" type="password" placeholder="Minimal 6 karakter" />
+        <small class="field-hint" id="mPasswordHint">
+          Untuk tambah akun: wajib diisi. Untuk edit akun: kosongkan jika tidak ingin ganti password.
+        </small>
+      </div>
+
+      <div class="modal-actions">
+        <button type="submit" class="btn btn-primary" id="btnSaveUser">Simpan</button>
+        <button type="button" class="btn ghost" id="btnCancelUser">Batal</button>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,357 @@
+<section class="card admin-card">
+  <header class="admin-header">
+    <div>
+      <h2 style="margin:0">Administrasi</h2>
+      <p class="admin-subtitle">
+        Kelola arsip dan surat menyurat internal organisasi.
+      </p>
+    </div>
+  </header>
+
+  <!-- NAV UTAMA ADMINISTRASI -->
+  <div class="admin-nav">
+    <button class="admin-nav-item is-active" data-admin-tab="arsip">Arsip</button>
+    <button class="admin-nav-item" data-admin-tab="surat">Surat Menyurat</button>
+    <button class="admin-nav-item is-disabled" data-admin-tab="keuangan" disabled>Keuangan (N/A)</button>
+    <button class="admin-nav-item is-disabled" data-admin-tab="inventaris" disabled>Inventaris (N/A)</button>
+    <button class="admin-nav-item is-disabled" data-admin-tab="lainnya" disabled>Lainnya (N/A)</button>
+  </div>
+
+  <div class="admin-body">
+    <!-- === TAB: ARSIP === -->
+    <section id="adminArsipSection">
+      <!-- SUB NAV ARSIP -->
+      <div class="arsip-nav">
+        <button class="arsip-tab is-active" data-arsip-tab="semua">Semua Surat</button>
+        <button class="arsip-tab" data-arsip-tab="keluar">Surat Keluar</button>
+        <button class="arsip-tab" data-arsip-tab="memo">Memo</button>
+        <button class="arsip-tab" data-arsip-tab="sk">Surat Keputusan</button>
+        <button class="arsip-tab" data-arsip-tab="st">Surat Tugas</button>
+        <button class="arsip-tab" data-arsip-tab="ba">Berita Acara</button>
+        <button class="arsip-tab" data-arsip-tab="kerjasama">Surat Kerjasama</button>
+        <button class="arsip-tab" data-arsip-tab="masuk">Surat Masuk</button>
+      </div>
+
+      <!-- SEMUA SURAT (preview: saat ini masih Surat Keluar saja) -->
+      <div class="arsip-content" id="arsipContentSemua">
+        <div class="arsip-section-header">
+          <div>
+            <h3>Semua Surat</h3>
+            <p class="arsip-section-subtitle">
+              Untuk saat ini, daftar di bawah menampilkan Surat Keluar yang sudah diarsipkan.
+            </p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="table" aria-label="Daftar semua surat">
+            <thead>
+              <tr>
+                <th style="width:56px;">ID</th>
+                <th style="width:160px;">Nomor Surat</th>
+                <th>Perihal</th>
+                <th style="width:130px;">Tanggal</th>
+                <th style="width:220px;">Kepada Yth.</th>
+                <th style="width:120px;">File</th>
+              </tr>
+            </thead>
+            <tbody id="suratKeluarTbody">
+              <tr><td colspan="6" style="text-align:center;padding:16px 0;">Memuat data...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TEMPLATE KONTEN: tiap jenis surat punya section sendiri -->
+
+      <!-- SURAT KELUAR -->
+      <div class="arsip-content" id="arsipContentKeluar" style="display:none;">
+        <div class="arsip-section-header">
+          <div>
+            <h3>Surat Keluar</h3>
+            <p class="arsip-section-subtitle">
+              Arsip surat keluar resmi. Tambahkan dan lihat riwayat surat yang telah dikirimkan.
+            </p>
+          </div>
+          <button type="button" class="btn btn-primary arsip-add-btn" id="btnAddSuratKeluar">
+            + Tambah Surat Keluar
+          </button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="table" aria-label="Daftar surat keluar">
+            <thead>
+              <tr>
+                <th style="width:56px;">ID</th>
+                <th style="width:160px;">Nomor Surat</th>
+                <th>Perihal</th>
+                <th style="width:130px;">Tanggal</th>
+                <th style="width:220px;">Kepada Yth.</th>
+              </tr>
+            </thead>
+            <tbody id="suratKeluarTbody2">
+              <tr><td colspan="5" style="text-align:center;padding:16px 0;">Memuat data...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- MEMO -->
+      <div class="arsip-content" id="arsipContentMemo" style="display:none;">
+        <div class="arsip-section-header">
+          <div>
+            <h3>Memo</h3>
+            <p class="arsip-section-subtitle">
+              Arsip memo internal organisasi.
+            </p>
+          </div>
+          <button type="button" class="btn btn-primary arsip-add-btn" id="btnAddMemo">
+            + Tambah Memo
+          </button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="table" aria-label="Daftar memo">
+            <thead>
+              <tr>
+                <th style="width:56px;">ID</th>
+                <th style="width:160px;">Nomor Surat</th>
+                <th>Perihal</th>
+                <th style="width:130px;">Tanggal</th>
+                <th style="width:220px;">Kepada Yth.</th>
+              </tr>
+            </thead>
+            <tbody id="memoTbody">
+              <tr><td colspan="5" style="text-align:center;padding:16px 0;">Belum ada data.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SURAT KEPUTUSAN -->
+      <div class="arsip-content" id="arsipContentSK" style="display:none;">
+        <div class="arsip-section-header">
+          <div>
+            <h3>Surat Keputusan</h3>
+            <p class="arsip-section-subtitle">
+              Arsip surat keputusan resmi.
+            </p>
+          </div>
+          <button type="button" class="btn btn-primary arsip-add-btn" id="btnAddSK">
+            + Tambah Surat Keputusan
+          </button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="table" aria-label="Daftar surat keputusan">
+            <thead>
+              <tr>
+                <th style="width:56px;">ID</th>
+                <th style="width:160px;">Nomor Surat</th>
+                <th>Perihal</th>
+                <th style="width:130px;">Tanggal</th>
+                <th style="width:220px;">Kepada Yth.</th>
+              </tr>
+            </thead>
+            <tbody id="skTbody">
+              <tr><td colspan="5" style="text-align:center;padding:16px 0;">Belum ada data.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SURAT TUGAS -->
+      <div class="arsip-content" id="arsipContentST" style="display:none;">
+        <div class="arsip-section-header">
+          <div>
+            <h3>Surat Tugas</h3>
+            <p class="arsip-section-subtitle">
+              Arsip surat tugas pengurus / anggota.
+            </p>
+          </div>
+          <button type="button" class="btn btn-primary arsip-add-btn" id="btnAddST">
+            + Tambah Surat Tugas
+          </button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="table" aria-label="Daftar surat tugas">
+            <thead>
+              <tr>
+                <th style="width:56px;">ID</th>
+                <th style="width:160px;">Nomor Surat</th>
+                <th>Perihal</th>
+                <th style="width:130px;">Tanggal</th>
+                <th style="width:220px;">Kepada Yth.</th>
+              </tr>
+            </thead>
+            <tbody id="stTbody">
+              <tr><td colspan="5" style="text-align:center;padding:16px 0;">Belum ada data.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- BERITA ACARA -->
+      <div class="arsip-content" id="arsipContentBA" style="display:none;">
+        <div class="arsip-section-header">
+          <div>
+            <h3>Berita Acara</h3>
+            <p class="arsip-section-subtitle">
+              Arsip berita acara rapat / kegiatan.
+            </p>
+          </div>
+          <button type="button" class="btn btn-primary arsip-add-btn" id="btnAddBA">
+            + Tambah Berita Acara
+          </button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="table" aria-label="Daftar berita acara">
+            <thead>
+              <tr>
+                <th style="width:56px;">ID</th>
+                <th style="width:160px;">Nomor Surat</th>
+                <th>Perihal</th>
+                <th style="width:130px;">Tanggal</th>
+                <th style="width:220px;">Kepada Yth.</th>
+              </tr>
+            </thead>
+            <tbody id="baTbody">
+              <tr><td colspan="5" style="text-align:center;padding:16px 0;">Belum ada data.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SURAT KERJASAMA -->
+      <div class="arsip-content" id="arsipContentKerjasama" style="display:none;">
+        <div class="arsip-section-header">
+          <div>
+            <h3>Surat Kerjasama</h3>
+            <p class="arsip-section-subtitle">
+              Arsip surat kerjasama dengan pihak eksternal.
+            </p>
+          </div>
+          <button type="button" class="btn btn-primary arsip-add-btn" id="btnAddKerjasama">
+            + Tambah Surat Kerjasama
+          </button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="table" aria-label="Daftar surat kerjasama">
+            <thead>
+              <tr>
+                <th style="width:56px;">ID</th>
+                <th style="width:160px;">Nomor Surat</th>
+                <th>Perihal</th>
+                <th style="width:130px;">Tanggal</th>
+                <th style="width:220px;">Kepada Yth.</th>
+              </tr>
+            </thead>
+            <tbody id="kerjasamaTbody">
+              <tr><td colspan="5" style="text-align:center;padding:16px 0;">Belum ada data.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SURAT MASUK -->
+      <div class="arsip-content" id="arsipContentMasuk" style="display:none;">
+        <div class="arsip-section-header">
+          <div>
+            <h3>Surat Masuk</h3>
+            <p class="arsip-section-subtitle">
+              Arsip surat masuk dari pihak eksternal.
+            </p>
+          </div>
+          <button type="button" class="btn btn-primary arsip-add-btn" id="btnAddMasuk">
+            + Tambah Surat Masuk
+          </button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="table" aria-label="Daftar surat masuk">
+            <thead>
+              <tr>
+                <th style="width:56px;">ID</th>
+                <th style="width:160px;">Nomor Surat</th>
+                <th>Perihal</th>
+                <th style="width:130px;">Tanggal</th>
+                <th style="width:220px;">Kepada Yth.</th>
+              </tr>
+            </thead>
+            <tbody id="masukTbody">
+              <tr><td colspan="5" style="text-align:center;padding:16px 0;">Belum ada data.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB SURAT MENYURAT: masih placeholder -->
+    <section id="adminSuratSection" style="display:none;">
+      <div class="arsip-section-header">
+        <div>
+          <h3>Surat Menyurat</h3>
+          <p class="arsip-section-subtitle">
+            Modul surat menyurat akan menampilkan integrasi dengan template surat dan tracking.
+            Saat ini masih dalam tahap perencanaan.
+          </p>
+        </div>
+      </div>
+      <p style="font-size:.9rem;color:#667085;">
+        Hubungi pengelola sistem jika Anda memiliki kebutuhan khusus terkait surat menyurat digital.
+      </p>
+    </section>
+  </div>
+</section>
+
+<!-- MODAL GENERIK TAMBAH SURAT -->
+<div class="modal-backdrop" id="skModalBackdrop">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="arsipModalTitle">Tambah Surat</h3>
+      <button type="button" class="modal-close" id="btnCloseSkModal" aria-label="Tutup">&times;</button>
+    </div>
+
+    <form id="skModalForm" autocomplete="off">
+      <p class="modal-subtitle" id="arsipModalSubtitle">
+        Lengkapi data surat yang akan disimpan ke arsip.
+      </p>
+
+      <div class="form-group">
+        <label for="skFile">File Surat (PDF, maks. 2 MB)</label>
+        <input id="skFile" name="file" type="file" accept="application/pdf" required />
+        <small class="field-hint">
+          Unggah file PDF resmi surat. Format selain PDF atau ukuran di atas 2 MB akan ditolak.
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label for="skNomor">Nomor Surat</label>
+        <input id="skNomor" name="skNomor" type="text" required placeholder="contoh: 001/INT/MyPPI/I/2025" />
+      </div>
+
+      <div class="form-group">
+        <label for="skPerihal">Perihal</label>
+        <input id="skPerihal" name="skPerihal" type="text" required placeholder="contoh: Undangan Rapat Koordinasi" />
+      </div>
+
+      <div class="form-group">
+        <label for="skTanggal">Tanggal Surat</label>
+        <input id="skTanggal" name="skTanggal" type="date" required />
+      </div>
+
+      <div class="form-group">
+        <label for="skKepada">Kepada Yth.</label>
+        <textarea id="skKepada" name="skKepada" rows="3" required placeholder="Nama instansi / pihak tujuan"></textarea>
+      </div>
+
+      <div class="modal-actions">
+        <button type="submit" class="btn btn-primary" id="btnSaveSk">Simpan</button>
+        <button type="button" class="btn ghost" id="btnCancelSk">Batal</button>
+      </div>
+    </form>
+  </div>
+</div>

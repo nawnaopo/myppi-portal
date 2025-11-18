@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - MyPPI Portal</title>
+  <link rel="stylesheet" href="assets/css/base.css" />
+</head>
+<body class="login-page">
+  <main>
+    <div class="login-wrap animate-in">
+      <h1>Selamat Datang</h1>
+      <p class="subtext">Silakan masuk ke akun Anda untuk melanjutkan</p>
+
+      <form id="loginForm" autocomplete="off">
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" placeholder="Masukkan username" required />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Kata Sandi</label>
+          <input type="password" id="password" placeholder="Masukkan kata sandi" required />
+        </div>
+
+        <div class="form-extra">
+          <label><input type="checkbox" id="rememberMe" /> Tetap masuk</label>
+        </div>
+
+        <button type="submit" class="btn-login">Masuk</button>
+      </form>
+    </div>
+  </main>
+
+  <!-- Popup custom -->
+  <div id="popup" class="popup">
+    <div class="popup-content">
+      <p id="popupMessage"></p>
+      <button id="popupClose">Tutup</button>
+    </div>
+  </div>
+
+  <script src="assets/js/login.js"></script>
+  <script>
+    // --- Popup helper (menggantikan alert biasa) ---
+    function showPopup(msg) {
+      const popup = document.getElementById('popup');
+      const text = document.getElementById('popupMessage');
+      text.textContent = msg;
+      popup.classList.add('active');
+    }
+    document.getElementById('popupClose').addEventListener('click', () => {
+      document.getElementById('popup').classList.remove('active');
+    });
+
+    // Override alert bawaan browser
+    window.alert = showPopup;
+  </script>
+</body>
+</html>
